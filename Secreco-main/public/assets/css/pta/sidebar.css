@@ -1,0 +1,383 @@
+/* ════════════════════════════════════════════
+   SIDEBAR — Manus / SecReCo Forest Green Theme
+════════════════════════════════════════════ */
+
+.sidebar {
+  width: 246px;
+  min-width: 246px;
+  background: linear-gradient(180deg, #075b42 0%, #034b38 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 246px;
+  min-height: 100vh;
+  padding: 24px 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 10px 0 30px rgba(4, 53, 39, 0.08);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ── Brand Header ── */
+.sb-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 14px;
+}
+
+.sidebar-brand,
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.brand-mark,
+.sb-brand-logo {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(220, 182, 91, 0.65);
+  border-radius: 50% !important;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.brand-mark img,
+.sb-brand img,
+.sb-brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50% !important;
+}
+
+.sidebar-brand strong,
+.sb-brand-title {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fffdf4;
+  line-height: 1.1;
+  display: block;
+}
+
+.sidebar-brand span,
+.sb-brand-sub {
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 4px;
+  font-size: 9.5px;
+  line-height: 1.35;
+  display: block;
+  font-weight: 500;
+  white-space: normal;
+  background: transparent;
+  padding: 0;
+}
+
+.sidebar-rule {
+  background: rgba(255, 255, 255, 0.14);
+  height: 1px;
+  margin: 18px 4px 20px;
+  border: 0;
+}
+
+/* ── Close Button for Mobile ── */
+.sb-close-btn {
+  display: none !important;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  font-size: 20px;
+  color: #ffffff;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  place-items: center;
+  transition: all 0.15s ease;
+}
+
+.sb-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Nav Groups & Labels ── */
+.nav-section,
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-group-other,
+.nav-section:nth-of-type(2) {
+  margin-top: 22px;
+}
+
+.nav-sec-label,
+.nav-label {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 12px 8px;
+}
+
+/* ── Nav Items ── */
+.nav-item {
+  color: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+              color 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+  background: transparent;
+  border-radius: 11px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  display: flex;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(2px);
+}
+
+/* Active Nav Item: Sleek White Pill with Forest Green text */
+.nav-item.active {
+  color: #075b42 !important;
+  background: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 7px 18px rgba(1, 30, 20, 0.18);
+  border-left: none;
+  transform: none;
+}
+
+.nav-item .nav-ic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background: transparent !important;
+  color: inherit !important;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+
+.nav-item.active .nav-ic {
+  color: #075b42 !important;
+}
+
+.nav-item svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Logout link */
+.nav-item-logout,
+.nav-item[href*="logout"],
+.logout {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* ── Mobile Backdrop ── */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 35, 26, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 990;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.sidebar-backdrop.active {
+  display: block;
+  opacity: 1;
+}
+
+/* Hide legacy FreshCart elements */
+.sidebar-user, .sb-user-card, .sb-av-lg, .sb-name, .sb-role, .sb-user-center, .sb-inst, .sb-help-card {
+  display: none !important;
+}
+
+/* ════════════════════════════════════════════
+   COLLAPSE ARROW + COLLAPSED (ICONS-ONLY) SIDEBAR
+   Toggled by /assets/js/sidebar-collapse.js
+════════════════════════════════════════════ */
+.sb-collapse-btn {
+  --sb-w: 246px;
+  position: fixed;
+  top: 36px;
+  left: calc(var(--sb-w) - 14px);
+  z-index: 60;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #075b42;
+  border: 1.5px solid #a7f3d0;
+  box-shadow: 0 3px 10px rgba(4, 53, 39, 0.22);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: left 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+              background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.sb-collapse-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.sb-collapse-btn svg {
+  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (max-width: 1080px) {
+  .sb-collapse-btn { --sb-w: 224px; }
+}
+
+html.sb-collapsed .sb-collapse-btn {
+  --sb-w: 78px;
+}
+
+@media (min-width: 769px) {
+  .sidebar {
+    transition: width 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+                min-width 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+                flex-basis 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+                padding 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  html.sb-collapsed .sidebar {
+    width: 78px;
+    min-width: 78px;
+    flex: 0 0 78px;
+    flex-basis: 78px;
+    padding: 20px 10px;
+  }
+
+  /* Logo only */
+  html.sb-collapsed .sb-header-wrap {
+    justify-content: center;
+    padding: 0 0 6px;
+  }
+  html.sb-collapsed .sidebar-brand > div:not(.brand-mark),
+  html.sb-collapsed .sb-brand > div:not(.sb-brand-logo) {
+    display: none;
+  }
+  html.sb-collapsed .brand-mark,
+  html.sb-collapsed .sb-brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+  html.sb-collapsed .sb-collapse-btn svg {
+    transform: rotate(180deg);
+  }
+
+  html.sb-collapsed .sidebar-rule {
+    margin: 12px 4px 14px;
+  }
+
+  /* Hide "MAIN" / "OTHER" labels */
+  html.sb-collapsed .nav-sec-label,
+  html.sb-collapsed .nav-label {
+    display: none;
+  }
+  html.sb-collapsed .nav-group-other,
+  html.sb-collapsed .nav-section:nth-of-type(2) {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Icons only: hide the text label (bare text node) */
+  html.sb-collapsed .nav-item {
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+    padding: 12px 0;
+  }
+  html.sb-collapsed .nav-item:hover {
+    transform: none;
+  }
+  html.sb-collapsed .nav-item > *:not(.nav-ic):not(svg) {
+    display: none;
+  }
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE MEDIA QUERIES
+════════════════════════════════════════════ */
+@media (max-width: 1080px) {
+  .sidebar {
+    width: 224px;
+    flex-basis: 224px;
+    padding: 20px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sb-collapse-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -270px;
+    bottom: 0;
+    width: 260px;
+    max-width: 85vw;
+    z-index: 1000;
+    background: linear-gradient(180deg, #075b42 0%, #034b38 100%);
+    box-shadow: 15px 0 35px rgba(0, 0, 0, 0.3);
+    transition: left 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .sidebar.mobile-open,
+  .sidebar.sidebar-open {
+    left: 0;
+  }
+
+  .sb-close-btn {
+    display: grid !important;
+  }
+}

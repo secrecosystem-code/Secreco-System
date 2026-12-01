@@ -1,0 +1,380 @@
+@extends('layouts.executive')
+
+@section('styles')
+<link rel="stylesheet" href="/assets/css/pta/dashboard.css?v=20260905"/>
+@endsection
+
+@section('content')
+<div class="page active" id="page-dashboard">
+  <!-- ── DASHBOARD HEADER & YEAR FILTER ── -->
+  <div class="dash-page-heading">
+    <div>
+      <h1>Executive Dashboard</h1>
+      <p id="ptaDashYearSub">Consortium progress and submissions overview for CY {{ date('Y') }}.</p>
+    </div>
+    <div class="year-control-pill">
+      <span>Reporting Year:</span>
+      <select id="ptaDashYearFilter">
+        <option value="2026">CY 2026</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- ── TOP ROW: 4 STAT / KPI CARDS ── -->
+    <div class="stats-cards-grid">
+      <!-- Total CMIs -->
+      <div class="stat-card-fc pta-kpi-total">
+        <div class="sc-fc-head">
+          <span class="sc-fc-title">Total CMIs</span>
+          <div class="sc-fc-icon icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sc-fc-body">
+          <div class="sc-fc-val" id="statTotalCmis">—</div>
+          <span class="sc-fc-badge badge-mint">Region 2</span>
+        </div>
+        <span class="sc-fc-sub">Member institutions</span>
+        <div class="sc-fc-foot">
+          <a href="/dashboard/executive/institutions" class="sc-fc-link">
+            <span>Consortium members</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Submitted -->
+      <div class="stat-card-fc pta-kpi-submitted">
+        <div class="sc-fc-head">
+          <span class="sc-fc-title">Submitted</span>
+          <div class="sc-fc-icon icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <polyline points="9 15 11 17 15 13"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sc-fc-body">
+          <div class="sc-fc-val" id="statSubmitted">—</div>
+          <span class="sc-fc-badge badge-mint">Reports</span>
+        </div>
+        <span class="sc-fc-sub">Fully submitted reports</span>
+        <div class="sc-fc-foot">
+          <span class="sc-fc-link"><span>Submitted reports</span></span>
+        </div>
+      </div>
+
+      <!-- In Progress -->
+      <div class="stat-card-fc pta-kpi-inprogress">
+        <div class="sc-fc-head">
+          <span class="sc-fc-title">In Progress</span>
+          <div class="sc-fc-icon icon-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/>
+              <line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/>
+              <line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="1" y1="14" x2="7" y2="14"/>
+              <line x1="9" y1="8" x2="15" y2="8"/>
+              <line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sc-fc-body">
+          <div class="sc-fc-val" id="statInProgress">—</div>
+          <span class="sc-fc-badge badge-gold">Active</span>
+        </div>
+        <span class="sc-fc-sub">Encoding or drafting</span>
+        <div class="sc-fc-foot">
+          <span class="sc-fc-link"><span>Active submissions</span></span>
+        </div>
+      </div>
+
+      <!-- Unstarted -->
+      <div class="stat-card-fc pta-kpi-unstarted">
+        <div class="sc-fc-head">
+          <span class="sc-fc-title">Unstarted</span>
+          <div class="sc-fc-icon icon-orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sc-fc-body">
+          <div class="sc-fc-val" id="statNotStarted">—</div>
+          <span class="sc-fc-badge badge-orange">Pending</span>
+        </div>
+        <span class="sc-fc-sub">No reports submitted yet</span>
+        <div class="sc-fc-foot">
+          <span class="sc-fc-link"><span>Pending institutions</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MIDDLE ROW: LINE CHART & BAR CHART ── -->
+    <div class="middle-charts-grid">
+      <!-- Submission Activity Trends (3 Lines) -->
+      <div class="card-fc">
+        <div class="card-fc-header">
+          <div>
+            <h2 class="card-fc-title">Submission Activity Trends</h2>
+            <p class="card-fc-sub" id="trendSubtitle">Monthly trends CY {{ date('Y') }}</p>
+          </div>
+          <div class="period-switch">
+            <button id="btnM" class="selected" onclick="filterTrend('monthly')">Monthly</button>
+            <button id="btnQ" onclick="filterTrend('quarterly')">Quarterly</button>
+            <button id="btnA" onclick="filterTrend('annually')">Annually</button>
+          </div>
+        </div>
+        <div style="height:250px; position:relative;">
+          <canvas id="growthTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Submissions Status Comparison (Bar Graph) -->
+      <div class="card-fc">
+        <div class="card-fc-header">
+          <div>
+            <h2 class="card-fc-title">Submissions Status Comparison</h2>
+            <p class="card-fc-sub">Current reports by status</p>
+          </div>
+          <div class="section-badge-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+        </div>
+        <div style="height:250px; position:relative; padding:10px 0;">
+          <canvas id="statusBarComparisonChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</div>
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let currentPtaDashYear = 2026;
+let trendChartInst = null;
+let barChartInst = null;
+
+
+async function loadPtaDashboard(year) {
+  currentPtaDashYear = year || document.getElementById('ptaDashYearFilter')?.value || 2026;
+  const subEl = document.getElementById('ptaDashYearSub');
+  if (subEl) subEl.textContent = `Consortium progress and submissions overview for CY ${currentPtaDashYear}.`;
+
+  try {
+    const res = await fetch(`/api/pta/dashboard/stats?year=${currentPtaDashYear}`);
+    const json = await res.json();
+
+    const stats = json.stats || {};
+    document.getElementById('statTotalCmis').textContent   = stats.total_cmis !== undefined ? stats.total_cmis : '0';
+    document.getElementById('statSubmitted').textContent   = stats.submitted !== undefined ? stats.submitted : '0';
+    document.getElementById('statInProgress').textContent  = stats.in_progress !== undefined ? stats.in_progress : '0';
+    document.getElementById('statNotStarted').textContent  = stats.not_started !== undefined ? stats.not_started : '0';
+
+    const monthlyLabels    = json.monthly_labels    || ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const monthlySubmitted = json.monthly_submitted || new Array(12).fill(0);
+    const monthlyAccepted  = json.monthly_accepted  || new Array(12).fill(0);
+    const monthlyReturned  = json.monthly_returned  || new Array(12).fill(0);
+
+    const quarterlyLabels    = json.quarterly_labels    || ['Q1 (Jan–Mar)', 'Q2 (Apr–Jun)', 'Q3 (Jul–Sep)', 'Q4 (Oct–Dec)'];
+    const quarterlySubmitted = json.quarterly_submitted || [0, 0, 0, 0];
+    const quarterlyAccepted  = json.quarterly_accepted  || [0, 0, 0, 0];
+    const quarterlyReturned  = json.quarterly_returned  || [0, 0, 0, 0];
+
+    const annualLabels    = json.annual_labels    || ['2022','2023','2024','2025','2026'];
+    const annualSubmitted = json.annual_submitted || [0,0,0,0,0];
+    const annualAccepted  = json.annual_accepted  || [0,0,0,0,0];
+    const annualReturned  = json.annual_returned  || [0,0,0,0,0];
+
+    function buildTrendChart(labels, subVals, accVals, retVals) {
+      const ctx = document.getElementById('growthTrendChart')?.getContext('2d');
+      if (!ctx) return;
+      if (trendChartInst) trendChartInst.destroy();
+      trendChartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Submitted',
+              data: subVals,
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16,185,129,0.08)',
+              borderWidth: 2.5, fill: false, tension: 0.35,
+              pointBackgroundColor: '#ffffff', pointBorderColor: '#10b981', pointBorderWidth: 2.5, pointRadius: 4, pointHoverRadius: 6
+            },
+            {
+              label: 'Accepted',
+              data: accVals,
+              borderColor: '#eab308',
+              backgroundColor: 'rgba(234,179,8,0.08)',
+              borderWidth: 2.5, fill: false, tension: 0.35,
+              pointBackgroundColor: '#ffffff', pointBorderColor: '#eab308', pointBorderWidth: 2.5, pointRadius: 4, pointHoverRadius: 6
+            },
+            {
+              label: 'Returned',
+              data: retVals,
+              borderColor: '#ef4444',
+              backgroundColor: 'rgba(239,68,68,0.08)',
+              borderWidth: 2.5, fill: false, tension: 0.35,
+              pointBackgroundColor: '#ffffff', pointBorderColor: '#ef4444', pointBorderWidth: 2.5, pointRadius: 4, pointHoverRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true, position: 'top', align: 'end',
+              labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle', font: { family: 'DM Sans', size: 11, weight: '600' }, color: '#374151', padding: 12 }
+            },
+            tooltip: { backgroundColor: '#16352d', titleFont: { family: 'DM Sans', size: 12 }, bodyFont: { family: 'DM Sans', size: 12 }, padding: 10, cornerRadius: 8 }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#74807c', font: { family: 'DM Sans', size: 10.5 } } },
+            y: { grid: { color: '#edf1ef' }, ticks: { precision: 0, color: '#74807c', font: { family: 'DM Sans', size: 10.5 } }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    window.filterTrend = function(period) {
+      const btns = { monthly:'btnM', quarterly:'btnQ', annually:'btnA' };
+      Object.values(btns).forEach(id => { const b = document.getElementById(id); if (b) b.classList.remove('selected'); });
+      const active = document.getElementById(btns[period]);
+      if (active) active.classList.add('selected');
+
+      const subs = {
+        monthly: `Monthly trends CY ${currentPtaDashYear}`,
+        quarterly: `Quarterly trends CY ${currentPtaDashYear}`,
+        annually: `Annual accomplishments (${annualLabels[0]}–${annualLabels[annualLabels.length-1]})`
+      };
+      const el = document.getElementById('trendSubtitle');
+      if (el) el.textContent = subs[period] || '';
+
+      if (period === 'monthly')   buildTrendChart(monthlyLabels, monthlySubmitted, monthlyAccepted, monthlyReturned);
+      if (period === 'quarterly') buildTrendChart(quarterlyLabels, quarterlySubmitted, quarterlyAccepted, quarterlyReturned);
+      if (period === 'annually')  buildTrendChart(annualLabels, annualSubmitted, annualAccepted, annualReturned);
+    };
+
+    filterTrend('monthly');
+
+    // Bar Chart
+    const ctxBar = document.getElementById('statusBarComparisonChart')?.getContext('2d');
+    if (ctxBar) {
+      if (barChartInst) barChartInst.destroy();
+      const s = stats;
+      const barLabels = ['Submitted', 'Accepted', 'In Progress', 'Returned', 'Unstarted'];
+      const barData   = [s.submitted || 0, s.accepted || 0, s.in_progress || 0, s.returned || 0, s.not_started || 0];
+      const barColors = ['#10b981', '#eab308', '#3b82f6', '#ef4444', '#9ca3af'];
+
+      barChartInst = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: barLabels,
+          datasets: [{ label: 'Reports / CMIs', data: barData, backgroundColor: barColors, borderRadius: 6, barThickness: 28, maxBarThickness: 36 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#16352d', titleFont: { family: 'DM Sans', size: 12 }, bodyFont: { family: 'DM Sans', size: 12 }, padding: 10, cornerRadius: 8 }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#374151', font: { family: 'DM Sans', size: 11, weight: '600' } } },
+            y: { grid: { color: '#edf1ef' }, ticks: { precision: 0, color: '#74807c', font: { family: 'DM Sans', size: 10.5 } }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+
+
+  } catch(e) {
+    console.error('Error loading executive dashboard stats:', e);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async function () {
+  const yrFilter = document.getElementById('ptaDashYearFilter');
+  const urlParams = new URLSearchParams(window.location.search);
+  const rawUrlYear = urlParams.get('year');
+  const urlYear = rawUrlYear ? parseInt(rawUrlYear, 10) : null;
+  let storedYear = null;
+  try {
+    const rawStored = localStorage.getItem('secreco_selected_year');
+    if (rawStored) storedYear = parseInt(rawStored, 10);
+  } catch(e){}
+
+  try {
+    const fRes = await fetch('/api/formats?include_drafts=1');
+    const fData = await fRes.json();
+    const backendYears = [
+      ...(Array.isArray(fData.all_years) ? fData.all_years : []),
+      ...(Array.isArray(fData.years) ? fData.years : []),
+      fData.active_year
+    ].map(y => parseInt(y, 10)).filter(y => !isNaN(y) && y >= 2000);
+
+    let targetYr = null;
+    if (urlYear && !isNaN(urlYear) && urlYear >= 2000) {
+      targetYr = urlYear;
+    } else if (storedYear && !isNaN(storedYear) && storedYear >= 2000) {
+      targetYr = storedYear;
+    } else if (fData.active_year && !isNaN(parseInt(fData.active_year, 10))) {
+      targetYr = parseInt(fData.active_year, 10);
+    } else if (backendYears.length > 0) {
+      targetYr = Math.max(...backendYears);
+    } else {
+      targetYr = new Date().getFullYear();
+    }
+
+    const yearList = [...new Set([...backendYears, targetYr])].sort((a,b) => b - a);
+    currentPtaDashYear = targetYr;
+
+    if (yrFilter) {
+      yrFilter.innerHTML = yearList.map(y => `<option value="${y}" ${y === targetYr ? 'selected' : ''}>CY ${y}</option>`).join('');
+      yrFilter.value = String(targetYr);
+    }
+    try {
+      localStorage.setItem('secreco_selected_year', String(targetYr));
+      const u = new URL(window.location);
+      u.searchParams.set('year', targetYr);
+      window.history.replaceState({}, '', u);
+    } catch(e){}
+  } catch(err) {}
+
+  if (yrFilter) {
+    yrFilter.addEventListener('change', function () {
+      const yr = parseInt(this.value, 10) || new Date().getFullYear();
+      try {
+        localStorage.setItem('secreco_selected_year', String(yr));
+        const u = new URL(window.location);
+        u.searchParams.set('year', yr);
+        window.history.replaceState({}, '', u);
+      } catch(err){}
+      currentPtaDashYear = yr;
+      loadPtaDashboard(yr);
+    });
+  }
+
+  loadPtaDashboard(currentPtaDashYear);
+});
+</script>
+@endsection
